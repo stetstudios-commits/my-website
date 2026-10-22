@@ -1,202 +1,103 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import useScrollReveal from '../hooks/useScrollReveal';
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { client, urlFor } from '../lib/sanity'
 
-const Hero = () => {
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoaded(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
-
-  return (
-    <section className="min-h-[60vh] flex flex-col justify-center pt-32 pb-16">
-      <div className="grid-container">
-        <span
-          className={`text-label block mb-5 transition-all duration-550 ease-out ${
-            isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-          }`}
-        >
-          Our Work
-        </span>
-
-        <div className="overflow-hidden mb-10">
-          <h1
-            className={`text-hero text-stet-black transition-all duration-700 ease-expo-out ${
-              isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
-            }`}
-            style={{ transitionDelay: '100ms' }}
-          >
-            Selected Projects.
-          </h1>
-        </div>
-
-        <p
-          className={`font-primary font-light italic text-[clamp(18px,2.5vw,30px)] text-stet-grey-mid max-w-[640px] transition-all duration-700 ease-expo-out ${
-            isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-          }`}
-          style={{ transitionDelay: '200ms' }}
-        >
-          Strategic brand architecture for ambitious Nigerian businesses.
-        </p>
-      </div>
-    </section>
-  );
-};
-
-const PlaceholderSection = () => {
-  const { ref, isVisible } = useScrollReveal<HTMLDivElement>({ threshold: 0.15 });
-
-  return (
-    <section ref={ref} className="section-padding bg-white">
-      <div className="grid-container">
-        <p
-          className={`text-body text-stet-black mb-8 max-w-[640px] transition-all duration-550 ease-out ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-          }`}
-        >
-          STET Studio opened for client work in early 2026. Our first projects
-          are currently in development and will be published here as case studies
-          upon completion.
-        </p>
-
-        <p
-          className={`text-body text-stet-black mb-10 max-w-[640px] transition-all duration-550 ease-out ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-          }`}
-          style={{ transitionDelay: '70ms' }}
-        >
-          Case studies will document not just the final visual identity, but
-          the full strategic process: the discovery findings, the positioning
-          decisions, the strategic rationale behind every design choice.
-          Because the thinking is as important as the result.
-        </p>
-
-        <p
-          className={`text-date transition-all duration-550 ease-out ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-          }`}
-          style={{ transitionDelay: '140ms' }}
-        >
-          Expected: Q2–Q3 2026
-        </p>
-      </div>
-    </section>
-  );
-};
-
-const TerreneCard = () => {
-  const { ref, isVisible } = useScrollReveal<HTMLDivElement>({ threshold: 0.15 });
-
-  return (
-    <section ref={ref} className="section-padding bg-white">
-      <div className="grid-container">
-        <div
-          className={`border border-stet-grey-light p-16 transition-all duration-550 ease-out ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-          }`}
-        >
-          <span className="text-label block mb-6">Strategic Exploration</span>
-
-          <h2 className="text-hero text-stet-black mb-8">TERRENE</h2>
-
-          <p className="font-primary font-light italic text-lg text-stet-black mb-8 max-w-[640px]">
-            A conceptual exploration of brand architecture principles applied
-            to a premium Nigerian real estate development brand. Documenting
-            the full STET five-phase method from discovery through implementation.
-          </p>
-
-          <p className="font-primary font-light italic text-sm text-stet-grey-mid">
-            Strategic exploration. Full case study in development.
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const LinkedInSection = () => {
-  const { ref, isVisible } = useScrollReveal<HTMLDivElement>({ threshold: 0.15 });
-
-  return (
-    <section ref={ref} className="py-32 bg-stet-black">
-      <div className="grid-container">
-        <h2
-          className={`text-section-italic text-white mb-10 transition-all duration-700 ease-expo-out ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
-          }`}
-        >
-          See the thinking
-          <br />
-          before the work.
-        </h2>
-
-        <p
-          className={`font-primary font-light text-lg text-white max-w-[640px] mb-10 leading-relaxed transition-all duration-700 ease-expo-out ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
-          }`}
-          style={{ transitionDelay: '100ms' }}
-        >
-          The best way to understand what STET produces is to follow
-          the strategic thinking we publish publicly. Our LinkedIn
-          presence documents the frameworks, principles, and strategic
-          insights that inform every project we build.
-        </p>
-
-        <a
-          href="https://linkedin.com/company/stet-studio"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`text-cta text-white cta-link inline-block mb-16 transition-all duration-700 ease-expo-out ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
-          }`}
-          style={{ transitionDelay: '200ms' }}
-        >
-          Follow STET on LinkedIn<span className="cta-arrow">→</span>
-        </a>
-
-        <div
-          className={`h-px bg-white/20 mb-16 transition-all duration-700 ease-expo-out ${
-            isVisible ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
-          }`}
-          style={{ transitionDelay: '300ms', transformOrigin: 'left' }}
-        />
-
-        <p
-          className={`font-primary font-light text-lg text-white/70 max-w-[640px] mb-8 leading-relaxed transition-all duration-700 ease-expo-out ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
-          }`}
-          style={{ transitionDelay: '400ms' }}
-        >
-          Or start a conversation about your own brand. An audit
-          takes 2–3 weeks and gives you a clear picture of where
-          your brand stands before you commit to anything larger.
-        </p>
-
-        <Link
-          to="/contact"
-          className={`text-cta text-white cta-link inline-block transition-all duration-700 ease-expo-out ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
-          }`}
-          style={{ transitionDelay: '500ms' }}
-        >
-          Book a Brand Audit<span className="cta-arrow">→</span>
-        </Link>
-      </div>
-    </section>
-  );
-};
+interface Project {
+  _id: string
+  title: string
+  slug: { current: string }
+  category: string
+  shortLine: string
+  coverImage: any
+  conceptual: boolean
+  year?: string
+}
 
 const Work = () => {
+  const [projects, setProjects] = useState<Project[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    client
+      .fetch(
+        `*[_type == "project"] | order(publishedAt desc) {
+          _id,
+          title,
+          slug,
+          category,
+          shortLine,
+          coverImage,
+          conceptual,
+          year
+        }`
+      )
+      .then((data) => {
+        setProjects(data)
+        setLoading(false)
+      })
+      .catch((err) => {
+        console.error(err)
+        setLoading(false)
+      })
+  }, [])
+
+  if (loading) {
+    return (
+      <main className="min-h-screen bg-white pt-32">
+        <div className="grid-container">
+          <p className="text-body text-stet-grey-mid">Loading work…</p>
+        </div>
+      </main>
+    )
+  }
+
   return (
     <main className="bg-white">
-      <Hero />
-      <PlaceholderSection />
-      <TerreneCard />
-      <LinkedInSection />
-    </main>
-  );
-};
+      <section className="min-h-[50vh] flex flex-col justify-end pt-32 pb-16">
+        <div className="grid-container">
+          <h1 className="text-hero text-stet-black mb-6">Work</h1>
+          <p className="font-primary font-light text-lg text-stet-black max-w-[640px]">
+            Each project here is a conceptual study, built through the full five phases to show the method at depth. Client engagements will join them as they are published.
+          </p>
+        </div>
+      </section>
 
-export default Work;
+      <section className="pb-32">
+        <div className="grid-container space-y-24">
+          {projects.map((project) => (
+            <Link
+              key={project._id}
+              to={`/work/${project.slug.current}`}
+              className="block group"
+            >
+              {project.coverImage && (
+                <div className="aspect-[16/9] overflow-hidden mb-6 bg-stet-grey-light">
+                  <img
+                    src={urlFor(project.coverImage).width(1600).url()}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                  />
+                </div>
+              )}
+              <div className="flex flex-col gap-2">
+                <h2 className="text-3xl md:text-4xl font-primary text-stet-black">
+                  {project.title}
+                </h2>
+                <p className="text-label text-stet-grey-mid">
+                  {project.category}
+                  {project.conceptual && ' · Conceptual'}
+                  {project.year && ` · ${project.year}`}
+                </p>
+                <p className="font-primary font-light text-lg text-stet-black max-w-[640px] mt-2">
+                  {project.shortLine}
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </main>
+  )
+}
+
+export default Work
