@@ -82,7 +82,6 @@ const ProjectPage = () => {
 
   return (
     <main className="bg-white">
-      {/* Hero */}
       <section className="relative h-[94vh] min-h-[520px] overflow-hidden bg-black">
         {imgUrl && (
           <img
@@ -97,7 +96,7 @@ const ProjectPage = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/50 pointer-events-none" />
         )}
         <h1
-          className={`absolute left-6 md:left-12 bottom-12 md:bottom-20 z-10 font-serif text-7xl md:text-[10rem] leading-none text-white transition-all duration-1000 ${
+          className={`absolute left-6 md:left-12 bottom-12 md:bottom-20 z-10 text-hero text-white transition-all duration-1000 ${
             heroIn ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
           style={{ transitionDelay: '0.35s' }}
@@ -106,58 +105,65 @@ const ProjectPage = () => {
         </h1>
       </section>
 
-      {/* Body */}
       <section className="px-6 md:px-12 pt-16 md:pt-28 pb-8">
         <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 pb-8 mb-12 border-b border-black/15">
           <div>
-            <dt className="text-xs opacity-60 mb-1">Category</dt>
-            <dd className="text-sm">{project.category}</dd>
+            <dt className="text-label mb-1">Category</dt>
+            <dd className="text-body">{project.category}</dd>
           </div>
           <div>
-            <dt className="text-xs opacity-60 mb-1">Year</dt>
-            <dd className="text-sm">{project.year || '—'}</dd>
+            <dt className="text-label mb-1">Year</dt>
+            <dd className="text-body">{project.year || '—'}</dd>
           </div>
           <div>
-            <dt className="text-xs opacity-60 mb-1">Status</dt>
-            <dd className="text-sm">{project.conceptual ? 'Conceptual' : 'Engagement'}</dd>
+            <dt className="text-label mb-1">Status</dt>
+            <dd className="text-body">{project.conceptual ? 'Conceptual' : 'Engagement'}</dd>
           </div>
           <div>
-            <dt className="text-xs opacity-60 mb-1">Client</dt>
-            <dd className="text-sm">{project.title}</dd>
+            <dt className="text-label mb-1">Client</dt>
+            <dd className="text-body">{project.title}</dd>
           </div>
         </dl>
 
         {project.thesis && (
-          <p className="font-serif text-2xl md:text-4xl leading-snug max-w-2xl mb-16">
+          <p className="text-section max-w-2xl mb-16">
             {project.thesis}
           </p>
         )}
 
         {project.brief && (
-          <div className="max-w-2xl mb-16 prose font-light">
-            <h2 className="text-xs uppercase tracking-wider mb-4">The brief</h2>
-            <PortableText value={project.brief} />
+          <div className="max-w-2xl mb-16">
+            <h2 className="text-label mb-4">The brief</h2>
+            <div className="text-body">
+              <PortableText value={project.brief} />
+            </div>
           </div>
         )}
 
         {project.diagnosis && (
-          <div className="max-w-2xl mb-16 prose font-light">
-            <h2 className="text-xs uppercase tracking-wider mb-4">The diagnosis</h2>
-            <PortableText value={project.diagnosis} />
+          <div className="max-w-2xl mb-16">
+            <h2 className="text-label mb-4">The diagnosis</h2>
+            <div className="text-body">
+              <PortableText value={project.diagnosis} />
+            </div>
           </div>
         )}
 
         {project.architecture && (
-          <div className="max-w-2xl mb-16 prose font-light">
-            <h2 className="text-xs uppercase tracking-wider mb-4">The architecture</h2>
-            <PortableText value={project.architecture} />
+          <div className="max-w-2xl mb-16">
+            <h2 className="text-label mb-4">The architecture</h2>
+            <div className="text-body">
+              <PortableText value={project.architecture} />
+            </div>
           </div>
         )}
 
         {project.identity && (
-          <div className="max-w-2xl mb-16 prose font-light">
-            <h2 className="text-xs uppercase tracking-wider mb-4">The identity</h2>
-            <PortableText value={project.identity} />
+          <div className="max-w-2xl mb-16">
+            <h2 className="text-label mb-4">The identity</h2>
+            <div className="text-body">
+              <PortableText value={project.identity} />
+            </div>
           </div>
         )}
 
@@ -176,8 +182,8 @@ const ProjectPage = () => {
 
         {project.whatThisShows && (
           <div className="max-w-2xl mb-16">
-            <h2 className="text-xs uppercase tracking-wider mb-4">What this shows</h2>
-            <p className="font-light text-lg">{project.whatThisShows}</p>
+            <h2 className="text-label mb-4">What this shows</h2>
+            <p className="text-body">{project.whatThisShows}</p>
           </div>
         )}
       </section>
@@ -187,8 +193,8 @@ const ProjectPage = () => {
           to={`/work/${nextProject.slug.current}`}
           className="block border-t border-black/15 px-6 md:px-12 py-16 md:py-24 hover:bg-black/[0.02] transition-colors"
         >
-          <span className="text-xs opacity-60 block mb-2">Next project</span>
-          <span className="font-serif italic text-4xl md:text-6xl">{nextProject.title}</span>
+          <span className="text-label block mb-2">Next project</span>
+          <span className="text-section-italic">{nextProject.title}</span>
         </Link>
       )}
     </main>

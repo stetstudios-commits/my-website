@@ -125,7 +125,7 @@ const Work = () => {
                 )}
                 <div className="absolute left-6 md:left-12 bottom-16 md:bottom-24 z-10 max-w-[90vw] md:max-w-xl text-white">
                   <h2
-                    className={`font-serif text-6xl md:text-8xl leading-none transition-all duration-700 ${
+                    className={`text-hero transition-all duration-700 ${
                       isOn ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     }`}
                     style={{ transitionDelay: isOn ? '0.35s' : '0s' }}
@@ -133,7 +133,7 @@ const Work = () => {
                     {project.title}
                   </h2>
                   <p
-                    className={`mt-4 font-serif italic text-xl md:text-2xl max-w-md transition-all duration-700 ${
+                    className={`mt-4 text-intro max-w-md transition-all duration-700 ${
                       isOn ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     }`}
                     style={{ transitionDelay: isOn ? '0.55s' : '0s' }}
@@ -142,7 +142,7 @@ const Work = () => {
                   </p>
                   <Link
                     to={`/work/${project.slug.current}`}
-                    className={`inline-block mt-6 text-sm uppercase tracking-wider border-b border-white pb-1 transition-all duration-700 ${
+                    className={`inline-block mt-6 text-nav-link text-white border-b border-white pb-1 transition-all duration-700 ${
                       isOn ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     }`}
                     style={{ transitionDelay: isOn ? '0.75s' : '0s' }}
@@ -154,7 +154,6 @@ const Work = () => {
             )
           })}
 
-          {/* Right rail */}
           <div className="absolute right-6 md:right-12 top-1/2 -translate-y-1/2 z-20 flex flex-col items-end gap-4">
             {projects.map((project, i) => (
               <button
@@ -168,7 +167,7 @@ const Work = () => {
                   i === active ? 'opacity-100' : 'opacity-40'
                 }`}
               >
-                <span className="hidden md:inline">{project.title}</span>
+                <span className="hidden md:inline font-secondary">{project.title}</span>
                 <span
                   className={`block h-px bg-white transition-all ${
                     i === active ? 'w-10' : 'w-4'
@@ -182,12 +181,12 @@ const Work = () => {
 
       <section className="bg-white py-32 md:py-48">
         <div className="grid-container">
-          <h2 className="font-serif italic text-4xl md:text-6xl max-w-lg mb-10">
+          <h2 className="text-section-italic max-w-lg mb-10">
             Every engagement starts with a Brand Audit.
           </h2>
           <Link
             to="/contact"
-            className="inline-block bg-black text-white px-8 py-4 text-sm uppercase tracking-wider border border-black hover:bg-transparent hover:text-black transition-colors"
+            className="btn-boxed"
           >
             Start a Brand Audit
           </Link>

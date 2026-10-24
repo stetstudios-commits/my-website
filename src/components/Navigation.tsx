@@ -1,141 +1,125 @@
-import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState, useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 
 const Navigation = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const location = useLocation();
+  const [isSolid, setIsSolid] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const location = useLocation()
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 80);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location]);
-
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+      // On Work index and case studies the nav stays transparent until the sequence ends
+      const isWork = location.pathname === '/work' || location.pathname.startsWith('/work/')
+      if (isWork) {
+        setIsSolid(window.scrollY > window.innerHeight * 0.85)
+      } else {
+        setIsSolid(window.scrollY > 40)
+      }
     }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [location])
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false)
+  }, [location])
+
+  useEffect(() => {
+    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : ''
     return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isMobileMenuOpen]);
+      document.body.style.overflow = ''
+    }
+  }, [isMobileMenuOpen])
 
-  const navLinks = [
-    { path: '/about', label: 'About' },
-    { path: '/services', label: 'Services' },
-    { path: '/method', label: 'The Method' },
+  const links = [
     { path: '/work', label: 'Work' },
-    { path: '/contact', label: 'Contact' },
-  ];
+    { path: '/method', label: 'Method' },
+    { path: '/about', label: 'Studio' },
+    { path: '/notes', label: 'Notes' },
+  ]
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => location.pathname === path || location.pathname.startsWith(path + '/')
+
+  const textColor = isSolid ? 'text-stet-black' : 'text-white'
+  const btnBg = isSolid ? 'bg-stet-black text-white' : 'bg-white text-stet-black'
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? 'bg-white/95 backdrop-blur-sm' : 'bg-transparent'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${
+          isSolid ? 'bg-white/95 backdrop-blur-sm shadow-[0_1px_0_rgba(0,0,0,0.08)]' : 'bg-transparent'
         }`}
       >
         <nav className="grid-container">
-          <div
-            className={`flex items-center justify-between transition-all duration-300 ${
-              isScrolled ? 'py-4' : 'py-6'
-            }`}
-          >
-            <Link to="/" className="text-nav-brand text-stet-black">
+          <div className="flex items-center justify-between py-5">
+            <Link to="/" className={`font-primary font-medium text-xl tracking-wide ${textColor}`}>
               STET
             </Link>
 
             <div className="hidden md:flex items-center gap-10">
-              {navLinks.map((link) => (
+              {links.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-nav-link transition-colors duration-200 ${
-                    isActive(link.path) ? 'text-nav-link-active' : ''
-                  }`}
+                  className={`text-nav-link ${textColor} ${isActive(link.path) ? 'opacity-100' : 'opacity-70 hover:opacity-100'}`}
                 >
                   {link.label}
                 </Link>
               ))}
+              <Link
+                to="/contact"
+                className={`text-button px-5 py-2 transition-colors ${btnBg}`}
+              >
+                Brand Audit
+              </Link>
             </div>
 
-            <Link
-              to="/contact"
-              className="hidden md:block text-button border border-stet-black px-6 py-2 transition-all duration-250 hover:bg-stet-black hover:text-white"
-            >
-              Start a Project
-            </Link>
-
             <button
-              className="md:hidden flex flex-col gap-1.5 p-2"
+              className="md:hidden p-2"
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Open menu"
               type="button"
             >
-              <span className="w-6 h-px bg-stet-black"></span>
-              <span className="w-6 h-px bg-stet-black"></span>
-              <span className="w-6 h-px bg-stet-black"></span>
+              <span className={`block w-6 h-px mb-1.5 ${isSolid ? 'bg-stet-black' : 'bg-white'}`} />
+              <span className={`block w-6 h-px ${isSolid ? 'bg-stet-black' : 'bg-white'}`} />
             </button>
           </div>
         </nav>
-
-        <div
-          className={`h-px w-full transition-colors duration-300 ${
-            isScrolled ? 'bg-stet-grey-border' : 'bg-stet-grey-light'
-          }`}
-        />
       </header>
 
+      {/* Mobile menu */}
       <div
-        className={`fixed inset-0 z-[100] bg-stet-black transition-opacity duration-250 ${
+        className={`fixed inset-0 z-[100] bg-stet-black transition-opacity duration-300 ${
           isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
         }`}
       >
         <button
-          className="absolute top-6 right-6 text-white text-3xl font-primary font-light"
+          className="absolute top-6 right-6 text-white text-3xl"
           onClick={() => setIsMobileMenuOpen(false)}
           aria-label="Close menu"
           type="button"
         >
           ×
         </button>
-
         <div className="flex flex-col items-center justify-center h-full gap-8">
-          <Link
-            to="/"
-            className={`font-primary font-light text-white italic text-4xl transition-opacity duration-200 ${
-              isActive('/') ? 'opacity-100' : 'opacity-70'
-            }`}
-          >
-            Home
-          </Link>
-          {navLinks.map((link) => (
+          {links.map((link) => (
             <Link
               key={link.path}
               to={link.path}
-              className={`font-primary font-light text-white italic text-4xl transition-opacity duration-200 ${
-                isActive(link.path) ? 'opacity-100' : 'opacity-70'
-              }`}
+              className="font-primary italic text-white text-4xl"
             >
               {link.label}
             </Link>
           ))}
+          <Link to="/contact" className="text-button bg-white text-stet-black px-6 py-3 mt-4">
+            Brand Audit
+          </Link>
         </div>
       </div>
     </>
-  );
-};
+  )
+}
 
-export default Navigation;
+export default Navigation
