@@ -77,7 +77,7 @@ const BrandAuditSection = () => {
           }`}
           style={{ transitionDelay: '70ms' }}
         >
-          Brand Audit <span className="italic">&</span>
+          Full Brand Audit <span className="italic">&</span>
           <br />
           Strategic Consultation
         </h2>
@@ -143,7 +143,7 @@ const BrandAuditSection = () => {
             </div>
 
             <Link to="/contact" className="text-cta text-stet-black cta-link inline-block">
-              Book a Brand Audit<span className="cta-arrow">→</span>
+              Book the Full Brand Audit<span className="cta-arrow">→</span>
             </Link>
           </div>
         </div>

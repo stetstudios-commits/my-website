@@ -301,7 +301,7 @@ const AuditCTASection = () => {
         >
           Not ready for a full rebrand?
           <br />
-          Start with a Brand Audit.
+          Start with the Full Brand Audit.
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -340,13 +340,11 @@ const AuditCTASection = () => {
             style={{ transitionDelay: '210ms' }}
           >
             <p className="text-body text-stet-black mb-8">
-              The STET Brand Audit is a comprehensive strategic diagnostic of your
-              current brand. We assess what's working, what's broken, and what's
-              holding your business back from premium positioning.
+              The Full Brand Audit is the comprehensive diagnostic: two to three weeks across positioning, messaging, pricing signals, visual consistency, and customer experience. It is distinct from the shorter Year-End Audit, which runs in December at ₦50,000 against a ₦100,000 standard price. Start with the audit that fits the decision in front of you. Full Brand Architecture follows for clients who need the gap closed, not only named.
             </p>
 
             <Link to="/contact" className="text-cta text-stet-black cta-link inline-block mb-4">
-              Book Your Brand Audit<span className="cta-arrow">→</span>
+              Book the Full Brand Audit<span className="cta-arrow">→</span>
             </Link>
             <br />
             <Link
