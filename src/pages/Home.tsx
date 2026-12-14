@@ -12,7 +12,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="min-h-screen flex flex-col justify-center pt-32 pb-16 px-6 md:px-20 lg:px-20">
+    <section className="min-h-screen flex flex-col justify-center pt-[108px] pb-16 px-6 md:px-20 lg:px-20">
       <div className="max-w-[1440px] mx-auto w-full">
         {/* Headline */}
         <div className="overflow-hidden mb-8">
@@ -83,16 +83,6 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div
-        className={`absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center transition-opacity duration-500 ${
-          isLoaded ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{ transitionDelay: '800ms' }}
-      >
-        <div className="w-px h-12 bg-[#CCCCCC] mb-2" />
-        <span className="text-scroll">scroll</span>
-      </div>
     </section>
   );
 };
