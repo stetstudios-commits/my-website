@@ -12,7 +12,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="min-h-[60vh] flex flex-col justify-center pt-24 pb-16">
+    <section className="flex flex-col justify-start pt-10 pb-16 md:min-h-[60vh] md:justify-center md:pt-24">
       <div className="grid-container">
         <span
           className={`text-label block mb-5 transition-all duration-550 ease-out ${
