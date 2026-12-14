@@ -13,7 +13,9 @@ const Navigation = () => {
       if (isWork) {
         setIsSolid(window.scrollY > window.innerHeight * 0.85)
       } else {
-        setIsSolid(window.scrollY > 40)
+        // Light pages: nav is solid from the top, otherwise white text
+        // sits invisible on a white hero until the visitor scrolls.
+        setIsSolid(true)
       }
     }
 
