@@ -12,7 +12,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="min-h-screen flex flex-col justify-center pt-[108px] pb-16 px-6 md:px-20 lg:px-20">
+    <section className="flex flex-col justify-start pt-10 pb-16 px-6 md:min-h-screen md:justify-center md:pt-[108px] md:px-20 lg:px-20">
       <div className="max-w-[1440px] mx-auto w-full">
         {/* Headline */}
         <div className="overflow-hidden mb-8">
