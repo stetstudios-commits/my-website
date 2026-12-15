@@ -81,7 +81,7 @@ const Footer = () => {
             We don't design brands. We architect them.
           </p>
           <p className="text-footer-copy">
-            © 2026 STET Studio Limited
+            © 2026 STET
           </p>
         </div>
       </div>

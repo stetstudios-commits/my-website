@@ -3,27 +3,27 @@ import { useLocation } from 'react-router-dom';
 
 const pages: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'STET Studio | Strategic Brand Architecture for Growth-Stage Nigerian Businesses',
+    title: 'STET | Strategic Brand Architecture for Growth-Stage Nigerian Businesses',
     description: 'The architecture firm for brands. STET designs the structures that determine how business is organized, perceived and valued.',
   },
   '/about': {
-    title: 'About STET Studio | Strategic Brand Architecture',
+    title: 'About STET | Strategic Brand Architecture',
     description: 'STET is a brand architecture practice in Ibadan. We design the structures that determine how Nigerian businesses are organized, perceived and valued.',
   },
   '/services': {
-    title: 'Services | STET Studio',
+    title: 'Services | STET',
     description: 'Brand audit, architecture, identity systems and implementation for growth-stage Nigerian businesses.',
   },
   '/method': {
-    title: 'The Method | STET Studio',
+    title: 'The Method | STET',
     description: 'The STET five-phase method: discovery, positioning, architecture, identity and implementation.',
   },
   '/work': {
-    title: 'Work | STET Studio',
-    description: 'Selected projects and strategic explorations from STET Studio.',
+    title: 'Work | STET',
+    description: 'Selected projects and strategic explorations from STET.',
   },
   '/contact': {
-    title: 'Contact | STET Studio',
+    title: 'Contact | STET',
     description: 'Start a conversation with STET. Tell us about the business and the brand problem you need structured.',
   },
 };

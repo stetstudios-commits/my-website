@@ -7,27 +7,27 @@ const origin = 'https://stet.ng';
 const routes = [
   {
     path: 'about',
-    title: 'About STET Studio | Strategic Brand Architecture',
+    title: 'About STET | Strategic Brand Architecture',
     description: 'STET is a brand architecture practice in Ibadan. We design the structures that determine how Nigerian businesses are organized, perceived and valued.',
   },
   {
     path: 'services',
-    title: 'Services | STET Studio',
+    title: 'Services | STET',
     description: 'Brand audit, architecture, identity systems and implementation for growth-stage Nigerian businesses.',
   },
   {
     path: 'method',
-    title: 'The Method | STET Studio',
+    title: 'The Method | STET',
     description: 'The STET five-phase method: discovery, positioning, architecture, identity and implementation.',
   },
   {
     path: 'work',
-    title: 'Work | STET Studio',
-    description: 'Selected projects and strategic explorations from STET Studio.',
+    title: 'Work | STET',
+    description: 'Selected projects and strategic explorations from STET.',
   },
   {
     path: 'contact',
-    title: 'Contact | STET Studio',
+    title: 'Contact | STET',
     description: 'Start a conversation with STET. Tell us about the business and the brand problem you need structured.',
   },
 ];

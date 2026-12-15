@@ -1,4 +1,4 @@
-# STET Studio
+# STET
 
 Marketing site for [stet.ng](https://stet.ng) — strategic brand architecture for growth-stage Nigerian businesses.
 
