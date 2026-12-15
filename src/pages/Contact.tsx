@@ -119,7 +119,7 @@ const FormSection = () => {
     try {
       const payload = new FormData();
       payload.append('access_key', WEB3FORMS_KEY);
-      payload.append('subject', 'New Client Inquiry - STET Studio');
+      payload.append('subject', 'New Client Inquiry - STET');
       payload.append('from_name', 'STET Website');
       payload.append('name', formData.name);
       payload.append('email', formData.email);

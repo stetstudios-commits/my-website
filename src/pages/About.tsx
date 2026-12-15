@@ -187,7 +187,7 @@ const FounderSection = () => {
               style={{ transitionDelay: '140ms' }}
             >
               <p className="text-body text-stet-black mb-6">
-                STET Studio was founded by Efe Olakpe — a trained Architect who spent years
+                STET was founded by Efe Olakpe — a trained Architect who spent years
                 watching Nigerian businesses with genuinely excellent products struggle
                 to communicate that excellence through their brands.
               </p>
